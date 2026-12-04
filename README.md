@@ -50,12 +50,6 @@ Campos:
 - nivelMinimo
 - categoria_id
 
-### Relacionamento
-
-Uma categoria pode possuir vários itens, enquanto cada item pertence a uma única categoria.
-
-O relacionamento é implementado com `@OneToMany` e `@ManyToOne`, utilizando uma chave estrangeira no banco de dados.
-
 ## Funcionalidades
 
 - Cadastro de categorias.
