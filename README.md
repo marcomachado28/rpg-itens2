@@ -69,25 +69,6 @@ O relacionamento é implementado com `@OneToMany` e `@ManyToOne`, utilizando uma
 - Validação dos campos obrigatórios.
 - Exibição de mensagens de sucesso e erro.
 
-## Rotas da API
-
-### Itens
-
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/api/itens` | Lista todos os itens |
-| GET | `/api/itens/{id}` | Busca um item pelo ID |
-| POST | `/api/itens` | Cadastra um item |
-| PUT | `/api/itens/{id}` | Atualiza um item |
-| DELETE | `/api/itens/{id}` | Exclui um item |
-
-### Categorias
-
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/api/categorias` | Lista as categorias |
-| GET | `/api/categorias/{id}` | Busca uma categoria pelo ID |
-| POST | `/api/categorias` | Cadastra uma categoria |
 
 ## Exemplos de JSON
 
