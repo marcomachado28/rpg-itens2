@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RPG Itens | Inventário</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="logo">
+            <span class="icone">⚔</span>
+            <div>
+                <h1>RPG ITENS</h1>
+                <p>Gerenciador de inventário medieval</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="bolinha"></span>
+            Sistema de inventário
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="boas-vindas">
+            <div>
+                <span class="etiqueta">CENTRAL DO AVENTUREIRO</span>
+                <h2>Seu inventário</h2>
+                <p>Gerencie armas, poções, armaduras e outros itens da sua aventura.</p>
+            </div>
+            <div class="simbolo">🛡️</div>
+        </section>
+
+        <section class="resumo">
+
+            <div class="resumo-card">
+                <span>Itens cadastrados</span>
+                <strong id="totalItens">0</strong>
+            </div>
+
+            <div class="resumo-card">
+                <span>Categorias</span>
+                <strong id="totalCategorias">0</strong>
+            </div>
+
+            <div class="resumo-card">
+                <span>Valor do inventário</span>
+                <strong id="valorInventario">0 GP</strong>
+            </div>
+
+        </section>
+
+        <section class="painel">
+
+            <div class="titulo-secao">
+                <div>
+                    <span class="etiqueta">GERENCIAMENTO</span>
+                    <h2>Adicionar categoria</h2>
+                </div>
+            </div>
+
+            <form id="formCategoria" class="formulario categoria-form">
+
+                <div class="campo">
+                    <label for="nomeCategoria">Nome da categoria *</label>
+                    <input
+                        type="text"
+                        id="nomeCategoria"
+                        placeholder="Ex: Armas"
+                        maxlength="100"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="descricaoCategoria">Descrição</label>
+                    <input
+                        type="text"
+                        id="descricaoCategoria"
+                        placeholder="Ex: Armas utilizadas em combate">
+                </div>
+
+                <button type="submit" class="botao botao-principal">
+                    + Criar categoria
+                </button>
+
+            </form>
+
+            <p id="mensagemCategoria" class="mensagem" aria-live="polite"></p>
+
+        </section>
+
+        <section class="painel">
+
+            <div class="titulo-secao">
+                <div>
+                    <span class="etiqueta">INVENTÁRIO</span>
+                    <h2 id="tituloFormulario">Cadastrar novo item</h2>
+                </div>
+                <span class="decoracao">✦</span>
+            </div>
+
+            <form id="formItem" class="formulario">
+
+                <input type="hidden" id="itemId">
+
+                <div class="grade-formulario">
+
+                    <div class="campo">
+                        <label for="nome">Nome do item *</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            placeholder="Ex: Espada de Ferro"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="raridade">Raridade *</label>
+                        <select id="raridade" required>
+                            <option value="">Selecione</option>
+                            <option value="Comum">Comum</option>
+                            <option value="Incomum">Incomum</option>
+                            <option value="Raro">Raro</option>
+                            <option value="Épico">Épico</option>
+                            <option value="Lendário">Lendário</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="preco">Preço (GP) *</label>
+                        <input
+                            type="number"
+                            id="preco"
+                            min="0"
+                            step="0.01"
+                            placeholder="150.00"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nivelMinimo">Nível mínimo *</label>
+                        <input
+                            type="number"
+                            id="nivelMinimo"
+                            min="1"
+                            step="1"
+                            placeholder="1"
+                            required>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="categoria">Categoria *</label>
+                        <select id="categoria" required>
+                            <option value="">Carregando categorias...</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="botoes-formulario">
+                    <button type="submit" class="botao botao-principal" id="botaoSalvar">
+                        Salvar item
+                    </button>
+
+                    <button
+                        type="button"
+                        class="botao botao-cancelar"
+                        id="cancelarEdicao"
+                        hidden>
+                        Cancelar edição
+                    </button>
+                </div>
+
+            </form>
+
+            <p id="mensagemItem" class="mensagem" aria-live="polite"></p>
+
+        </section>
+
+        <section class="painel">
+
+            <div class="titulo-secao">
+                <div>
+                    <span class="etiqueta">COLEÇÃO</span>
+                    <h2>Itens cadastrados</h2>
+                </div>
+
+                <button id="atualizarLista" class="botao botao-secundario">
+                    ↻ Atualizar
+                </button>
+            </div>
+
+            <div class="tabela-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Raridade</th>
+                            <th>Preço</th>
+                            <th>Nível</th>
+                            <th>Categoria</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaItens">
+                        <tr>
+                            <td colspan="6" class="vazio">
+                                Carregando inventário...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>⚔ RPG ITENS — Sistema de gerenciamento de inventário</p>
+        <span>Projeto acadêmico | Trabalho Prático 2</span>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
