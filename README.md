@@ -134,7 +134,3 @@ Configuração:
 ## Testes da API
 
 As rotas podem ser testadas utilizando o Postman, verificando as operações de cadastro, consulta, atualização e exclusão.
-
-## Autor
-
-Projeto acadêmico desenvolvido para o Trabalho Prático 2 — API REST Relacional e Interface Gráfica.
