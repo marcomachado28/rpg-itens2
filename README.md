@@ -136,7 +136,7 @@ No terminal do VS Code, execute:
 
 ### 4. Acessar a interface gráfica
 
-Abra o navegador e acesse:
+Abra o navegador e acesse: 
 
 ```text
 http://localhost:8080
